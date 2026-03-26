@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>InfoRAG API Reference</title></head>
+<body>
+<h1>InfoRAG API Reference</h1>
+<p>InfoRAG exposes 55 REST endpoints organized into functional groups. 
+All endpoints are under the <code>/api/v1</code> prefix.</p>
+
+<h2>Endpoint Groups</h2>
+<table border='1'>
+<tr><th>Group</th><th>Count</th><th>Description</th></tr>
+<tr><td>Health &amp; Config</td><td>6</td><td>Liveness, readiness, parser info, backend discovery</td></tr>
+<tr><td>Documents</td><td>8</td><td>Upload, list, process, delete documents</td></tr>
+<tr><td>Queries</td><td>5</td><td>Standard, streaming, context, multimodal, VLM</td></tr>
+<tr><td>Knowledgebases</td><td>6</td><td>CRUD operations for isolated KBs</td></tr>
+<tr><td>KB Documents</td><td>11</td><td>Document lifecycle within KBs</td></tr>
+<tr><td>Knowledge Graph</td><td>7</td><td>Entity exploration, subgraphs, stats</td></tr>
+</table>
+
+<h2>Authentication</h2>
+<p>Optional API key authentication via <code>X-API-KEY</code> header. 
+When <code>API_KEY</code> is set in environment, all endpoints require the key.</p>
+
+<h2>Query Modes</h2>
+<ul>
+<li><strong>local</strong> - Entity-focused retrieval from knowledge graph neighborhoods</li>
+<li><strong>global</strong> - Theme-based retrieval across the entire knowledge graph</li>
+<li><strong>hybrid</strong> - Combines local and global strategies</li>
+<li><strong>naive</strong> - Direct vector similarity search</li>
+<li><strong>mix</strong> - All strategies combined</li>
+</ul>
+</body>
+</html>
