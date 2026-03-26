@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+
+# Database
+*.db
+
+# InfoRAG runtime directories
+rag_storage/
+uploads/
+parser_output/
+knowledgebases/
+inforagv2/
+inforagv2newenv/
+
+# PaddleOCR model cache
+ppstructure_output/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+test_*output*/
+test_*.pdf
+
+# Temp scripts
+scripts/e2e_test.sh
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+CLAUDE.md
+.gitignore
+.claude/settings.local.json

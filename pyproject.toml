@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inforag"
+version = "0.1.0"
+description = "InfoRAG — Enterprise-grade multimodal RAG solution"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0.0",
+    "openai>=2.0.0",
+    "raganything>=1.2.9",
+    "lightrag-hku>=1.0.0",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20.0",
+    "weaviate-client>=4.0.0",
+    "elasticsearch[async]>=8.0.0"
+]
+
+[project.optional-dependencies]
+simple = [
+    "pdfplumber>=0.11.0",
+    "pypdf>=4.0.0",
+    "python-docx>=1.0.0",
+    "python-pptx>=1.0.0",
+    "openpyxl>=3.1.0",
+]
+paddle = [
+    "paddleocr>=2.9.0",
+    "paddlex>=3.0.0",
+    "pypdfium2>=4.0.0",
+]
+docling = [
+    "docling>=2.70.0",
+]
+vlm = [
+    "PyMuPDF>=1.24.0",
+]
+auto-vlm = [
+    "PyMuPDF>=1.24.0",
+    "pdfplumber>=0.11.0",
+]
+pg = [
+    "asyncpg>=0.29.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+inforag = "inforag.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inforag"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: integration tests using real RAG + DB (deselect with '-m not integration')",
+    "slow: slow tests requiring heavy dependencies like Docling (deselect with '-m not slow')",
+]
